@@ -28,6 +28,11 @@ type Config struct {
 	Options      map[string]any `json:"options"`
 	HostClass    string         `json:"hostClass"`
 	NetworkClass string         `json:"networkClass"`
+
+	// BMHLifecycleManager is set automatically when the management backend
+	// is Metal3. Inventory backends that need on-demand BareMetalHost CRs
+	// (e.g., BCM) use this to create, delete, and check readiness of BMH CRs.
+	BMHLifecycleManager *BMHLifecycleManager `json:"-"`
 }
 
 // Host is the common return type all clients must use
